@@ -6,19 +6,13 @@
     <title>DEV1LS — Code is Evidence</title>
     <meta name="description" content="Flm Harness, devOS, Tinytop, Elitos Trading Terminal, La Sagrada Biblia, Financial Panel">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --bg: #ffffff;
             --fg: #000000;
             --muted: #555555;
             --border: #000000;
-            --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
-            --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -30,46 +24,27 @@
             }
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
+        html { scroll-behavior: smooth; }
         body {
             background: var(--bg);
             color: var(--fg);
-            font-family: var(--font-sans);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             min-height: 100vh;
-            overflow-x: hidden;
         }
 
-        ::selection {
-            background: var(--fg);
-            color: var(--bg);
-        }
-
-        /* --- NAVIGATION --- */
+        /* NAVIGATION */
         nav {
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             display: flex;
             justify-content: space-between;
             align-items: center;
             padding: 1.5rem 2rem;
             border-bottom: 1px solid var(--border);
             z-index: 1000;
-            background: var(--bg);
-            transition: all 0.3s ease;
         }
-
-        .brand {
-            font-weight: 800;
-            font-size: 0.9rem;
-            color: var(--fg);
-        }
-
-        .contact-btn {
+        .brand { font-weight: 800; font-size: 0.9rem; }
+        .contact {
             border: 1.5px solid var(--border);
             padding: 0.4rem 1rem;
             text-decoration: none;
@@ -79,102 +54,61 @@
             text-transform: uppercase;
             transition: all 0.2s ease;
         }
-
-        .contact-btn:hover {
+        .contact:hover {
             background: var(--fg);
             color: var(--bg);
         }
 
-        /* --- HERO SECTION --- */
+        /* HERO */
         .hero {
             min-height: 100vh;
+            padding: 2rem;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: flex-start;
-            padding: 2rem;
-            transition: all 0.8s ease;
         }
-
         .hero h1 {
-            font-size: clamp(2rem, 12vw, 7vw);
+            font-size: clamp(2.5rem, 12vw, 7vw);
             font-weight: 900;
             text-transform: uppercase;
             letter-spacing: -0.03em;
             line-height: 0.9;
             margin-bottom: 1.5rem;
-            transition: all 0.8s ease;
-            opacity: 0;
-            transform: translateY(20px);
         }
-
-        .hero h1.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         .hero p {
             font-size: clamp(1rem, 2.2vw, 1.4rem);
             max-width: 48ch;
             color: var(--muted);
-            transition: all 0.8s ease;
-            opacity: 0;
-            transform: translateY(20px);
         }
 
-        .hero p.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* --- STATS BARS --- */
+        /* STATS */
         .stats {
             display: flex;
             gap: 4rem;
             margin-top: 4rem;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
         }
-
-        .stats.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         .stat {
             display: flex;
             flex-direction: column;
             gap: 0.3rem;
-            font-family: var(--font-mono);
+            font-family: ui-monospace, 'Cascadia Code', monospace;
         }
-
         .stat span:first-child {
             font-size: 0.75rem;
             text-transform: uppercase;
             color: var(--muted);
         }
-
         .stat span:last-child {
             font-size: 1.4rem;
             font-weight: 700;
         }
 
-        /* --- PROJECTS GRID --- */
-        .projects-section {
+        /* PROJECTS */
+        .projects {
             padding: 5rem 2rem;
             max-width: 1200px;
             margin: 0 auto;
-            opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.6s ease;
         }
-
-        .projects-section.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -185,50 +119,31 @@
             text-transform: uppercase;
             letter-spacing: 0.15em;
         }
-
         .section-header::after {
-            content: "";
+            content: '';
             flex-grow: 1;
             height: 1px;
             background: var(--border);
             margin-left: 2rem;
             opacity: 0.3;
         }
-
-        .projects-grid {
+        .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 2rem;
             padding: 0 2rem;
         }
-
-        .project-card {
+        .card {
             border: 1px solid var(--border);
             padding: 2rem;
             text-decoration: none;
             color: var(--fg);
             transition: all 0.2s ease;
-            opacity: 0;
-            transform: translateY(20px);
-            background: var(--bg);
         }
-
-        .project-card.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .project-card:hover {
+        .card:hover {
             border-color: var(--fg);
-            background: var(--hover-bg);
-            transform: translateY(-2px);
         }
-
-        @media (prefers-color-scheme: dark) {
-            .project-card:hover { background: var(--hover-bg); }
-        }
-
-        .project-title {
+        .title {
             font-size: 1.25rem;
             font-weight: 800;
             text-transform: uppercase;
@@ -236,54 +151,43 @@
             margin-bottom: 0.8rem;
             line-height: 1.2;
         }
-
-        .project-desc {
+        .desc {
             font-size: 1rem;
             line-height: 1.5;
             color: var(--muted);
         }
-
-        .project-tags {
+        .tags {
             display: flex;
             gap: 0.5rem;
             margin-top: 1rem;
         }
-
         .tag {
             border: 1px solid var(--border);
             padding: 0.25rem 0.6rem;
-            font-family: var(--font-mono);
+            font-family: ui-monospace, 'Cascadia Code', monospace;
             font-size: 0.7rem;
             text-transform: uppercase;
             font-weight: 600;
         }
 
-        /* --- FOOTER --- */
+        /* FOOTER */
         footer {
             padding: 4rem 2rem;
             border-top: 1px solid var(--border);
-            font-family: var(--font-mono);
+            font-family: ui-monospace, 'Cascadia Code', monospace;
             font-size: 0.9rem;
         }
-
         .footer-links {
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            margin-top: 0;
         }
-
         .footer-left {
             opacity: 0;
             transform: translateY(10px);
             transition: all 0.6s ease;
         }
-
-        .footer-left.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
+        .footer-left.show { opacity: 1; transform: translateY(0); }
         .github-btn {
             display: inline-block;
             padding: 1rem 1.5rem;
@@ -294,104 +198,91 @@
             border: 1px solid var(--border);
             transition: all 0.2s ease;
         }
-
         .github-btn:hover {
             background: var(--fg);
             color: var(--bg);
         }
 
         @media (max-width: 768px) {
-            nav { padding: 1rem; }
-            .hero { padding: 1rem; }
             .section-header { flex-direction: column; text-align: center; }
             .section-header::after { margin-left: 0; }
-            .projects-grid { grid-template-columns: 1fr; }
-            footer { flex-direction: column; gap: 2rem; }
+            .grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
     <nav>
         <span class="brand">DEV1LS</span>
-        <a href="https://github.com/dev1lsconf" class="contact-btn">GitHub Profile</a>
+        <a href="https://github.com/dev1lsconf" class="contact">GitHub Profile</a>
     </nav>
 
     <section class="hero">
-        <h1 class="hero-title">Code is evidence.</h1>
-        <p>Universal rules die in context.</p>
+        <h1>Code is evidence.</h1>
+        <p>Universal rules die in context. Full-stack developer building minimal systems and open tools.</p>
     </section>
 
     <div class="stats">
-        <div class="stat">
-            <span>01.</span>
-            <span>42%</span>
-        </div>
-        <div class="stat">
-            <span>02.</span>
-            <span>Read</span>
-        </div>
-        <div class="stat">
-            <span>03.</span>
-            <span>Context</span>
-        </div>
+        <div class="stat"><span>01.</span><span>Selected Projects</span></div>
+        <div class="stat"><span>02.</span><span>Your Context Matters</span></div>
+        <div class="stat"><span>03.</span><span>Evidence-Based</span></div>
     </div>
 
-    <section class="projects-section">
+    <section class="projects">
         <div class="section-header">
             <span>selected projects</span>
         </div>
-        <div class="projects-grid">
-            <a href="https://github.com/dev1lsconf/flm-harness" class="project-card">
-                <h2 class="project-title">FLM-HARNESS</h2>
-                <p class="project-desc">FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs con aprobación de escritura.</p>
-                <div class="project-tags">
+        <div class="grid">
+            <a href="https://github.com/dev1lsconf/flm-harness" class="card">
+                <h2 class="title">FLM-HARNESS</h2>
+                <p class="desc">FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs con aprobación de escritura.</p>
+                <div class="tags">
                     <span class="tag">AI</span>
                     <span class="tag">Blood</span>
                     <span class="tag">TUI</span>
                 </div>
             </a>
 
-            <a href="https://github.com/dev1lsconf/devos" class="project-card">
-                <h2 class="project-title">DEVOS</h2>
-                <p class="project-desc">devOS: browser-first Linux desktop powered by unkernel (WebAssembly)</p>
-                <div class="project-tags">
+            <a href="https://github.com/dev1lsconf/devos" class="card">
+                <h2 class="title">DEVOS</h2>
+                <p class="desc">devOS: browser-first Linux desktop powered by unkernel (WebAssembly)</p>
+                <div class="tags">
                     <span class="tag">OS</span>
                     <span class="tag">BSD</span>
                     <span class="tag">WebAssembly</span>
                 </div>
             </a>
 
-            <a href="https://github.com/dev1lsconf/tinytop" class="project-card">
-                <h2 class="project-title">TINYTOP</h2>
-                <p class="project-desc">Monitor ligero en Rust (Axum + SQLite) con dashboard web</p>
-                <div class="project-tags">
+            <a href="https://github.com/dev1lsconf/tinytop" class="card">
+                <h2 class="title">TINYTOP</h2>
+                <p class="desc">Monitor ligero en Rust (Axum + SQLite) con dashboard web</p>
+                <div class="tags">
                     <span class="tag">Rust</span>
                     <span class="tag">Server</span>
                 </div>
             </a>
 
-            <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-card">
-                <h2 class="project-title">ELITOS TRADING TERMINAL</h2>
-                <p class="project-desc">Elitos Trading Terminal Terminal de trading visual estilo cyberpunk/minimalista construida con Vite + React 19, lightweight-charts v5 y backend Flask + pandas/numpy.</p>
-                <div class="project-tags">
+            <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="card">
+                <h2 class="title">ELITOS TRADING TERMINAL</h2>
+                <p class="desc">Terminal de trading visual estilo cyberpunk/minimalista construida con Vite + React 19, lightweight-charts v5 y backend Flask + pandas/numpy.</p>
+                <div class="tags">
                     <span class="tag">Python</span>
                     <span class="tag">React</span>
                 </div>
             </a>
 
-            <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-card">
-                <h2 class="project-title">LA SAGRADA BIBLIA</h2>
-                <p class="project-desc">Biblia DHH 1994 PWA — Aplicación móvil offline para leer y buscar la Biblia Dios Habla Hoy 1994 en español. React 19 + Vite 8 + Tailwind 4 + Dexie/IndexedDB. Incluye 7 libros deuterocanónicos.</p>
-                <div class="project-tags">
+            <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="card">
+                <h2 class="title">LA SAGRADA BIBLIA</h2>
+                <p class="desc">Biblia DHH 1994 PWA — Aplicación móvil offline para leer y buscar la Biblia Dios Habla Hoy 1994 en español. React 19 + Vite 8 + Tailwind 4 + Dexie/IndexedDB. Incluye 9 libros deuterocanónicos.</p>
+                <div class="tags">
                     <span class="tag">PWA</span>
                     <span class="tag">Bible</span>
                 </div>
             </a>
 
-            <a href="https://github.com/dev1lsconf/financial-panel" class="project-card">
-                <h2 class="project-title">FINANCIAL PANEL</h2>
-                <p class="project-desc">Real-time financial dashboard with stocks, crypto, forex, technical analysis. https://headquater-c0598.containers.snapdeploy.app/ - link bajo demanda del administrador.</p>
-                <div class="project-tags">
+            <a href="https://github.com/dev1lsconf/financial-panel" class="card">
+                <h2 class="title">FINANCIAL PANEL</h2>
+                <p class="desc">Real-time financial dashboard with stocks, crypto, forex, technical analysis. https://headquater-c0598.containers.snapdeploy.app/ - link bajo demanda del administrador.</p>
+                <div class="tags">
                     <span class="tag">Finance</span>
                     <span class="tag">React</span>
                 </div>
@@ -408,54 +299,26 @@
     </footer>
 
     <script>
-        // --- HERO ANIMATION ---
-        const heroTitle = document.querySelector('.hero-title');
-        const heroDesc = document.querySelector('.hero p');
-        const stats = document.querySelector('.stats');
-        const projectsSection = document.querySelector('.projects-section');
-        const projectCards = document.querySelectorAll('.project-card');
+        // Scroll reveal
+        const cards = document.querySelectorAll('.card');
         const footerLeft = document.querySelector('.footer-left');
 
-        // Main hero animation
-        if (heroTitle) {
-            setTimeout(() => heroTitle.classList.add('show'), 300);
-        }
-        if (heroDesc) {
-            setTimeout(() => heroDesc.classList.add('show'), 600);
-        }
-        if (stats) {
-            setTimeout(() => stats.classList.add('show'), 900);
-        }
-
-        // Scroll-triggered reveal
-        const revealOnScroll = () => {
-            projectsSection?.classList.add('show');
-
-            // Staggered project cards
-            projectCards.forEach((card, index) => {
-                setTimeout(() => {
-                    card.classList.add('show');
-                }, index * 100);
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                    if (entry.target === cards[0]) {
+                        cards.forEach((c, i) => setTimeout(() => c.classList.add('show'), i * 80));
+                    }
+                }
             });
+        }, { threshold: 0.1 });
 
-            setTimeout(() => {
-                footerLeft.classList.add('show');
-            }, 600);
-        };
+        cards.forEach(card => observer.observe(card));
 
-        // Simple scroll detection
-        let hasRevealed = false;
-        const onScroll = () => {
-            if (!hasRevealed && window.scrollY > 100) {
-                hasRevealed = true;
-                revealOnScroll();
-            }
-        };
-
-        window.addEventListener('scroll', onScroll);
-
-        // Trigger immediately for demo
-        setTimeout(revealOnScroll, 1200);
+        const revealFooter = setTimeout(() => {
+            footerLeft.classList.add('show');
+        }, 1000);
     </script>
 </body>
 </html>
