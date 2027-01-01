@@ -3,405 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dev1ls — Desarrollador</title>
+    <title>dev1ls — Proyectos</title>
     <meta name="description" content="dev1ls — Desarrollador full-stack, BSD & Linux user.">
     <meta property="og:title" content="dev1ls">
-    <meta property="og:description" content="Desarrollador full-stack, BSD & Linux user.">
+    <meta property="og:description" content="Proyectos de código abierto">
     <meta property="og:image" content="logo.png">
     <meta property="og:url" content="https://dev1lsconf.github.io">
     <meta property="og:type" content="website">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👹</text></svg>">
     <style>
-        :root {
-            --bg: #ffffff;
-            --fg: #111;
-            --muted: #666;
-            --faint: #999;
-            --line: #e0e0e0;
-            --icon-email: #666;
-            --icon-x: #000;
-            --icon-masto: #6364FF;
-            --icon-gh: #181717;
-            --star-color: rgba(17, 17, 17, 0.6);
-            --star-glow: rgba(17, 17, 17, 0.3);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #0a0a0a;
-                --fg: #f0f0f0;
-                --muted: #999;
-                --faint: #555;
-                --line: #222;
-                --icon-email: #999;
-                --icon-x: #fff;
-                --icon-masto: #8b8dff;
-                --icon-gh: #fff;
-                --star-color: rgba(240, 240, 240, 0.7);
-                --star-glow: rgba(240, 240, 240, 0.4);
-            }
-        }
-
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        html {
-            background-color: var(--bg);
+        :root {
+            --bg: #ffffff;
+            --fg: #111111;
+            --muted: #555555;
+            --line: #e0e0e0;
+            --accent: #000000;
         }
 
-        #starfield {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            pointer-events: none;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --fg: #e0e0e0;
+                --muted: #aaaaaa;
+                --line: #333333;
+                --accent: #ffffff;
+            }
+        }
+
+        html {
+            background-color: var(--bg);
+            color: var(--fg);
         }
 
         body {
-            background-color: transparent;
-            color: var(--fg);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            padding: clamp(1rem, 3vh, 2rem) 1rem;
-            gap: clamp(0.5rem, 1.5vh, 1.2rem);
+            justify-content: flex-start;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            padding: clamp(2rem, 8vh, 5rem) 1rem 2rem;
+            gap: clamp(1rem, 3vh, 2rem);
         }
 
-        .avatar {
-            width: clamp(80px, 12vw, 140px);
-            height: clamp(80px, 12vw, 140px);
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid var(--line);
-            transition: opacity 0.3s ease;
+        .header {
+            text-align: center;
             flex-shrink: 0;
-        }
-
-        .avatar:hover {
-            opacity: 0.7;
         }
 
         .logo {
-            font-size: clamp(2rem, 6vw, 5rem);
+            font-size: clamp(2.5rem, 8vw, 5rem);
             font-weight: 800;
-            letter-spacing: clamp(-1px, -0.3vw, -2px);
+            letter-spacing: -0.02em;
             color: var(--fg);
             user-select: none;
             line-height: 1;
-            flex-shrink: 0;
+            margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
         }
 
         .bio {
-            font-size: clamp(0.8rem, 1.2vw, 1.1rem);
+            font-size: clamp(0.85rem, 2vw, 1rem);
             color: var(--muted);
-            flex-shrink: 0;
+            font-weight: 400;
         }
 
-        .links {
-            display: flex;
-            gap: clamp(0.8rem, 2vw, 2.5rem);
-            align-items: center;
+        .avatar {
+            width: clamp(100px, 10vw, 150px);
+            height: clamp(100px, 10vw, 150px);
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--line);
             flex-shrink: 0;
-        }
-
-        .links a {
-            text-decoration: none;
+            margin-bottom: clamp(1rem, 2vh, 1.5rem);
             transition: opacity 0.2s ease;
-            display: flex;
-            align-items: center;
         }
 
-        .links a:hover {
-            opacity: 0.6;
-        }
-
-        .links svg {
-            width: clamp(18px, 2.5vw, 32px);
-            height: clamp(18px, 2.5vw, 32px);
+        .avatar:hover {
+            opacity: 0.8;
         }
 
         .section {
             width: 100%;
             max-width: 900px;
             padding: 0 1rem;
-            display: none;
-        }
-
-        .section.visible {
-            display: block;
         }
 
         .section-title {
-            font-size: clamp(0.6rem, 1vw, 0.75rem);
-            letter-spacing: clamp(1px, 0.3vw, 3px);
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            letter-spacing: clamp(0.5px, 0.2vw, 2px);
             text-transform: uppercase;
-            color: var(--faint);
-            margin-bottom: clamp(0.4rem, 1vh, 0.75rem);
+            color: var(--muted);
+            margin-bottom: clamp(1rem, 3vh, 1.5rem);
             text-align: center;
+            font-weight: 500;
+            tracking-width: 0.5px;
         }
 
-        .repos-grid {
+        .projects-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(clamp(140px, 30vw, 280px), 1fr));
-            gap: clamp(0.5rem, 1.5vw, 1.5rem);
+            grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 40vw, 280px), 1fr));
+            gap: clamp(1rem, 2vw, 1.5rem);
             width: 100%;
         }
 
-        .repo-card {
+        .project-card {
             background: var(--bg);
             border: 1px solid var(--line);
-            border-radius: clamp(6px, 1vw, 12px);
+            border-radius: clamp(8px, 1.5vw, 12px);
             text-decoration: none;
             color: var(--fg);
-            transition: border-color 0.2s ease;
-            padding: clamp(0.5rem, 1vw, 1rem);
-        }
-
-        .repo-card:hover {
-            border-color: var(--muted);
-        }
-
-        .repo-card-content {
+            transition: all 0.2s ease;
+            padding: clamp(1rem, 2vw, 1.5rem);
             display: flex;
             flex-direction: column;
-            gap: clamp(0.1rem, 0.3vw, 0.5rem);
+            gap: clamp(0.5rem, 1.5vw, 1rem);
         }
 
-        .repo-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.3rem;
+        .project-card:hover {
+            border-color: var(--accent);
+            box-shadow: 0 4px 12px clamp(1px, 0.5vw, 2px) rgba(0, 0, 0, 0.05);
         }
 
-        .repo-card-name {
+        @media (prefers-color-scheme: dark) {
+            .project-card:hover {
+                box-shadow: 0 4px 12px clamp(1px, 0.5vw, 2px) rgba(255, 255, 255, 0.05);
+            }
+        }
+
+        .project-card-name {
             font-weight: 600;
-            font-size: clamp(0.7rem, 1vw, 1rem);
-            line-height: 1.2;
+            font-size: clamp(0.8rem, 1.5vw, 1rem);
+            line-height: 1.3;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        .repo-card-language {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.2rem;
-            font-size: clamp(0.55rem, 0.8vw, 0.75rem);
+        .project-card-description {
+            font-size: clamp(0.65rem, 1.2vw, 0.85rem);
             color: var(--muted);
-            white-space: nowrap;
+            line-height: 1.4;
+            flex-grow: 1;
         }
 
-        .repo-card-language-dot {
-            width: clamp(5px, 0.7vw, 8px);
-            height: clamp(5px, 0.7vw, 8px);
+        .project-card-lang {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: clamp(0.55rem, 1vw, 0.75rem);
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .lang-dot {
+            width: clamp(6px, 0.8vw, 8px);
+            height: clamp(6px, 0.8vw, 8px);
             border-radius: 50%;
             background: var(--line);
             flex-shrink: 0;
         }
 
-        .repo-card-description {
-            font-size: clamp(0.6rem, 0.9vw, 0.85rem);
-            color: var(--muted);
-            line-height: 1.4;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-        }
-
-        .repo-card-stats {
-            display: flex;
-            gap: clamp(0.3rem, 0.8vw, 1rem);
-            font-size: clamp(0.55rem, 0.8vw, 0.75rem);
-            color: var(--faint);
-        }
-
-        .repo-card-stat {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.15rem;
+        @media (prefers-color-scheme: dark) {
+            .lang-dot {
+                background: var(--muted);
+            }
         }
 
         @media (max-width: 480px) {
-            .repos-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 0.5rem;
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
             }
         }
     </style>
 </head>
 <body>
-    <canvas id="starfield"></canvas>
-    <img class="avatar" src="logo.png" alt="avatar" loading="lazy">
-    <div class="logo">dev1ls</div>
-    <div class="bio">Developer Junior · bsd &amp; linux</div>
-
-    <div class="links">
-        <a href="mailto:dev1ls@sdf.org" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="var(--icon-email)"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-        </a>
-        <a href="https://x.com/dev1lsconf" target="_blank" aria-label="X">
-            <svg viewBox="0 0 24 24" fill="var(--icon-x)"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-        </a>
-        <a href="https://mastodon.sdf.org/@dev1ls" target="_blank" rel="me" aria-label="Mastodon">
-            <svg viewBox="0 0 24 24" fill="var(--icon-masto)"><path d="M23.268 5.313c-.35-2.578-2.617-4.61-5.304-5.004C17.51.242 15.792 0 11.813 0h-.03c-3.98 0-4.835.242-5.288.309C3.882.692 1.496 2.518.917 5.127.64 6.412.61 7.837.66 9.143c.074 1.874.088 3.745.26 5.611.118 1.24.325 2.47.62 3.68.55 2.243 2.766 4.765 5.195 5.532 1.422.45 2.963.58 4.447.472.93-.069 1.54-.086 2.725-.064 1.396-.03 2.523-.17 3.78-.493 1.937-.498 3.903-2.055 4.626-3.96.344-.905.542-1.927.62-2.92.008-.095.084-.903.106-1.12.006-.06.05-.102.106-.095.59.064 1.153.117 1.682.157.986.074 1.938.019 2.873-.162 1.29-.25 2.436-.83 3.196-1.762.754-.924.998-2.17.854-3.392-.132-1.118-.582-1.952-1.207-2.618-.388-.414-.9-.78-1.03-1.06-.198-.43-.225-1.09-.14-1.607.006-.034.008-.07.006-.105-.076-.986-.154-1.968-.236-2.95zm-5.036 5.099v4.116h-2.074V8.86c0-.582-.233-1.088-.701-1.448-.468-.36-1.092-.538-1.885-.538-1.34 0-2.132.867-2.132 2.498v3.625h-2.06V9.371c0-1.631-.793-2.498-2.138-2.498-.788 0-1.413.177-1.881.538-.468.36-.707.866-.707 1.448v3.668H5.22V10.41c0-.582.089-1.104.267-1.566.184-.462.442-.857.768-1.186.326-.33.702-.584 1.122-.767.42-.183.878-.27 1.367-.27.649 0 1.186.198 1.608.588.421.39.698.922.83 1.587l.442 1.545.442-1.545c.132-.665.409-1.196.83-1.587.422-.39.959-.589 1.614-.589.483 0 .938.088 1.361.27.423.184.799.438 1.122.768.326.33.584.724.768 1.186.178.462.267.984.267 1.566z"/></svg>
-        </a>
-        <a href="https://github.com/dev1lsconf" target="_blank" aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="var(--icon-gh)"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
+    <img class="avatar" src="logo.png" alt="dev1ls" loading="lazy">
+    <div class="header">
+        <div class="logo">dev1ls</div>
+        <div class="bio">Developer · bsd & linux</div>
     </div>
 
-    <div class="section" id="repos">
-        <div class="section-title">Repos</div>
-        <div class="repos-grid" id="reposGrid"></div>
+    <div class="section">
+        <div class="section-title">proyectos</div>
+        <div class="projects-grid" id="projectsGrid"></div>
     </div>
 
     <script>
-        async function loadRepos() {
-            try {
-                const res = await fetch('https://api.github.com/users/dev1lsconf/repos?per_page=20&type=public');
-                if (!res.ok) throw new Error(`API ${res.status}`);
-                const repos = await res.json();
+        async function loadProjects() {
+            const featuredProjects = [
+                { id: 'flm-harness', name: 'flm-harness', description: 'FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs con aprobación de escritura.' },
+                { id: 'devos', name: 'devos', description: 'Sistema operativo minimalista basado en BSD.' },
+                { id: 'tinytop', name: 'tinytop', description: 'Monitor del sistema minimalista escrito en Shell.' },
+                { id: 'elitos-trading-terminal', name: 'elitos-trading-terminal', description: 'Terminal de trading para análisis técnico.' },
+                { id: 'la-sagrada-biblia', name: 'la-sagrada-biblia', description: 'Biblia sagrada accesible en texto plano.' },
+                { id: 'financial-panel', name: 'financial-panel', description: 'Panel financiero para visualización de datos.' }
+            ];
 
-                const featuredNames = ['elitos-trading-terminal', '0880-ai-bot', 'financial-panel', 'tienda-informatica'];
-                const featured = repos.filter(r => !r.fork && featuredNames.includes(r.name));
-                if (!featured.length) return;
+            const grid = document.getElementById('projectsGrid');
 
-                const grid = document.getElementById('reposGrid');
-
-                const langColors = {
-                    'JavaScript': '#f1e05a', 'TypeScript': '#2b7489', 'Python': '#3572A5',
-                    'HTML': '#e34c26', 'CSS': '#563d7c', 'Rust': '#dea584',
-                    'Go': '#00ADD8', 'Dockerfile': '#384d54', 'Shell': '#89e051',
-                    'Vue': '#41b883', 'Svelte': '#ff3e00', 'Astro': '#ff5a03'
-                };
-
-                featured.forEach(r => {
-                    const card = document.createElement('a');
-                    card.className = 'repo-card';
-                    card.href = r.html_url;
-                    card.target = '_blank';
-                    card.rel = 'noopener noreferrer';
-
-                    const langColor = langColors[r.language] || '#666';
-                    const description = r.description || 'Sin descripción';
-
-                    card.innerHTML = `
-                        <div class="repo-card-content">
-                            <div class="repo-card-header">
-                                <span class="repo-card-name">${r.name}</span>
-                                ${r.language ? `<span class="repo-card-language"><span class="repo-card-language-dot" style="background:${langColor}"></span>${r.language}</span>` : ''}
-                            </div>
-                            <p class="repo-card-description">${description}</p>
-                            <div class="repo-card-stats">
-                                <span class="repo-card-stat">⭐ ${r.stargazers_count}</span>
-                                <span class="repo-card-stat">🍴 ${r.forks_count}</span>
-                            </div>
-                        </div>
-                    `;
-                    grid.appendChild(card);
-                });
-                document.getElementById('repos').classList.add('visible');
-            } catch (e) {
-                console.error('loadRepos:', e);
-            }
+            featuredProjects.forEach(project => {
+                const card = document.createElement('a');
+                card.className = 'project-card';
+                card.href = `https://github.com/dev1lsconf/${project.id}`;
+                card.target = '_blank';
+                card.rel = 'noopener noreferrer';
+                card.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="project-card-name">${project.name}</span>
+                    </div>
+                    <p class="project-card-description">${project.description}</p>
+                    <div class="project-card-lang">
+                        <span class="lang-dot"></span>
+                        <span>Open Source</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
         }
 
-        document.addEventListener('DOMContentLoaded', () => { loadRepos(); initStarfield(); });
-
-        function initStarfield() {
-            const canvas = document.getElementById('starfield');
-            const ctx = canvas.getContext('2d');
-            let stars = [];
-            let animationId = null;
-
-            function resize() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
-
-            function createStars() {
-                stars = [];
-                const starCount = Math.min(800, Math.floor((canvas.width * canvas.height) / 8000));
-                for (let i = 0; i < starCount; i++) {
-                    stars.push({
-                        x: Math.random() * canvas.width,
-                        y: Math.random() * canvas.height,
-                        radius: Math.random() * 1.5 + 0.3,
-                        alpha: Math.random() * 0.5 + 0.2,
-                        delta: (Math.random() - 0.5) * 0.02,
-                        speed: Math.random() * 0.3 + 0.1
-                    });
-                }
-            }
-
-            function draw() {
-                ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-                const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                const baseRgb = isDark ? '240, 240, 240' : '17, 17, 17';
-
-                stars.forEach(star => {
-                    star.alpha += star.delta;
-                    if (star.alpha <= 0.15 || star.alpha >= 0.95) {
-                        star.delta = -star.delta;
-                    }
-                    star.y -= star.speed;
-                    if (star.y < -star.radius) {
-                        star.y = canvas.height + star.radius;
-                        star.x = Math.random() * canvas.width;
-                    }
-
-                    ctx.beginPath();
-                    ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(${baseRgb}, ${star.alpha})`;
-                    ctx.fill();
-
-                    if (star.radius > 1) {
-                        ctx.shadowBlur = 4;
-                        ctx.shadowColor = `rgba(${baseRgb}, ${star.alpha * 0.6})`;
-                        ctx.fill();
-                        ctx.shadowBlur = 0;
-                    }
-                });
-
-                animationId = requestAnimationFrame(draw);
-            }
-
-            function start() {
-                resize();
-                createStars();
-                draw();
-            }
-
-            function stop() {
-                if (animationId) {
-                    cancelAnimationFrame(animationId);
-                    animationId = null;
-                }
-            }
-
-            window.addEventListener('resize', () => {
-                resize();
-                createStars();
-            });
-
-            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-                createStars();
-            });
-
-            start();
-        }
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProjects();
+        });
     </script>
 </body>
 </html>
