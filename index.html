@@ -11,8 +11,10 @@
             --fg: #000000;
             --muted: #666666;
             --border: #000000;
+            --hover-bg: #f9f9f9;
             --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
             --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -21,6 +23,7 @@
                 --fg: #ffffff;
                 --muted: #999999;
                 --border: #ffffff;
+                --hover-bg: #0a0a0a;
             }
         }
 
@@ -30,6 +33,10 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg);
             color: var(--fg);
@@ -37,6 +44,19 @@
             line-height: 1.4;
             padding: 0;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* --- REVEAL ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         /* --- NAVIGATION --- */
@@ -46,6 +66,10 @@
             align-items: center;
             padding: 1.5rem 2rem;
             border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
             font-weight: 800;
             font-size: 0.9rem;
             letter-spacing: 0.05em;
@@ -54,33 +78,43 @@
         nav a {
             text-decoration: none;
             color: var(--fg);
+            transition: opacity 0.2s ease;
         }
+
+        nav a:hover { opacity: 0.6; }
 
         .nav-right {
             border: 1.5px solid var(--border);
             padding: 0.4rem 0.8rem;
             text-transform: uppercase;
+            transition: var(--transition);
+        }
+
+        .nav-right:hover {
+            background: var(--fg);
+            color: var(--bg);
         }
 
         /* --- HERO --- */
         .hero {
-            padding: clamp(3rem, 10vh, 8rem) 2rem;
+            padding: clamp(4rem, 15vh, 10rem) 2rem;
             border-bottom: 1px solid var(--border);
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 12vw, 7rem);
+            font-size: clamp(2.5rem, 12vw, 7.5rem);
             font-weight: 900;
             line-height: 0.85;
             text-transform: uppercase;
             letter-spacing: -0.05em;
-            margin-bottom: 2rem;
+            margin-bottom: 2.5rem;
         }
 
         .hero p {
-            font-size: clamp(1rem, 2vw, 1.5rem);
-            max-width: 45ch;
+            font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+            max-width: 42ch;
             font-weight: 500;
+            line-height: 1.3;
         }
 
         /* --- STATS BAR --- */
@@ -91,125 +125,161 @@
         }
 
         .stat-item {
-            padding: 2rem;
+            padding: 3rem 2rem;
             border-right: 1px solid var(--border);
+            transition: background 0.3s ease;
         }
 
-        .stat-item:last-child {
-            border-right: none;
-        }
+        .stat-item:hover { background: var(--hover-bg); }
+
+        .stat-item:last-child { border-right: none; }
 
         .stat-label {
             font-family: var(--font-mono);
             font-size: 0.75rem;
             text-transform: uppercase;
             color: var(--muted);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
             display: block;
         }
 
         .stat-value {
-            font-size: 1.5rem;
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
             font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
         /* --- PROJECTS SECTION --- */
         .section-header {
-            padding: 1.5rem 2rem;
+            padding: 2rem;
             background: var(--fg);
             color: var(--bg);
             font-weight: 900;
             text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 0.1em;
+            font-size: 0.9rem;
+            letter-spacing: 0.15em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        .projects-list {
-            width: 100%;
+        .section-header .line {
+            height: 1px;
+            background: var(--bg);
+            flex-grow: 1;
+            margin-left: 2rem;
+            opacity: 0.3;
         }
 
         .project-row {
             display: grid;
-            grid-template-columns: 80px 1fr 200px;
-            padding: 3rem 2rem;
+            grid-template-columns: 100px 1fr 250px;
+            padding: 4rem 2rem;
             border-bottom: 1px solid var(--border);
             text-decoration: none;
             color: var(--fg);
-            transition: background 0.1s ease;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
 
         .project-row:hover {
-            background: rgba(128, 128, 128, 0.05);
+            background: var(--hover-bg);
+            padding-left: 3rem;
         }
 
         .project-number {
             font-family: var(--font-mono);
-            font-size: 1.2rem;
+            font-size: 1.5rem;
             font-weight: 800;
             color: var(--muted);
+            opacity: 0.5;
         }
 
         .project-content h2 {
-            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-size: clamp(1.8rem, 5vw, 3.5rem);
             font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: -0.03em;
-            line-height: 1;
-            margin-bottom: 1rem;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .project-row:hover .project-content h2 {
+            transform: translateX(10px);
         }
 
         .project-content p {
-            font-size: 1.1rem;
+            font-size: clamp(1rem, 1.5vw, 1.25rem);
             color: var(--muted);
-            max-width: 60ch;
+            max-width: 55ch;
+            line-height: 1.4;
         }
 
         .project-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.8rem;
             justify-content: flex-end;
             align-items: flex-start;
         }
 
         .tag {
-            border: 1px solid var(--border);
-            padding: 0.2rem 0.5rem;
+            border: 1.5px solid var(--border);
+            padding: 0.3rem 0.7rem;
             font-family: var(--font-mono);
-            font-size: 0.7rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
-            font-weight: 600;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .project-row:hover .tag {
+            background: var(--fg);
+            color: var(--bg);
         }
 
         /* --- FOOTER --- */
         footer {
-            padding: 4rem 2rem;
+            padding: 6rem 2rem;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
-            font-weight: 700;
-            font-size: 0.8rem;
-        }
-
-        .footer-left p {
-            margin-bottom: 0.5rem;
-        }
-
-        .contact-btn {
             background: var(--fg);
             color: var(--bg);
-            padding: 1rem 2rem;
+        }
+
+        .footer-left {
+            font-weight: 900;
+            font-size: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-left p { margin-bottom: 0.5rem; }
+
+        .contact-btn {
+            background: var(--bg);
+            color: var(--fg);
+            padding: 1.5rem 3rem;
             text-decoration: none;
             text-transform: uppercase;
             font-weight: 900;
-            display: inline-block;
+            font-size: 1.1rem;
+            transition: var(--transition);
         }
 
-        @media (max-width: 768px) {
+        .contact-btn:hover {
+            transform: scale(1.05);
+            background: #808080;
+            color: white;
+        }
+
+        @media (max-width: 900px) {
             .project-row {
                 grid-template-columns: 1fr;
-                gap: 1.5rem;
-                padding: 2rem;
+                gap: 2rem;
+                padding: 3rem 2rem;
             }
             .project-tags {
                 justify-content: flex-start;
@@ -224,7 +294,7 @@
             footer {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 2rem;
+                gap: 3rem;
             }
         }
     </style>
@@ -232,38 +302,41 @@
 <body>
 
     <nav>
-        <a href="#">DEV1LS. SYSTEM</a>
-        <a href="mailto:dev1ls@sdf.org" class="nav-right">Contact</a>
+        <a href="#" class="reveal">DEV1LS. SYSTEM</a>
+        <a href="mailto:dev1ls@sdf.org" class="nav-right reveal">Hire / Contact</a>
     </nav>
 
-    <section class="hero">
-        <h1>Code is evidence.<br>Universal rules die in context.</h1>
-        <p>Full-stack developer focused on minimalist systems, BSD internals, and evidence-based software architecture.</p>
+    <section class="hero reveal">
+        <h1>THE CODE IS THE EVIDENCE.</h1>
+        <p>Expertise isn't about rules. It's about context. Building high-performance minimalist systems on BSD & Linux.</p>
     </section>
 
     <div class="stats-bar">
-        <div class="stat-item">
+        <div class="stat-item reveal" style="transition-delay: 0.1s;">
             <span class="stat-label">01. OS Preferred</span>
             <span class="stat-value">OpenBSD / Linux</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item reveal" style="transition-delay: 0.2s;">
             <span class="stat-label">02. Philosophy</span>
-            <span class="stat-value">Minimalism</span>
+            <span class="stat-value">Zero Bloat</span>
         </div>
-        <div class="stat-item">
+        <div class="stat-item reveal" style="transition-delay: 0.3s;">
             <span class="stat-label">03. Language</span>
             <span class="stat-value">C / Blood / Shell</span>
         </div>
     </div>
 
-    <div class="section-header">Selected Evidence / Projects</div>
+    <div class="section-header reveal">
+        <span>Selected Research</span>
+        <div class="line"></div>
+    </div>
 
     <main class="projects-list">
-        <a href="https://github.com/dev1lsconf/flm-harness" class="project-row">
+        <a href="https://github.com/dev1lsconf/flm-harness" class="project-row reveal">
             <div class="project-number">01.</div>
             <div class="project-content">
                 <h2>FLM-HARNESS</h2>
-                <p>Fast, Lean, Minimal AI agent harness. Built for performance and terminal-first workflows.</p>
+                <p>AI agent harness optimized for terminal speed. Minimal footprint, maximum throughput.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">AI</span>
@@ -272,11 +345,11 @@
             </div>
         </a>
 
-        <a href="https://github.com/dev1lsconf/devos" class="project-row">
+        <a href="https://github.com/dev1lsconf/devos" class="project-row reveal">
             <div class="project-number">02.</div>
             <div class="project-content">
                 <h2>DEVOS</h2>
-                <p>Brutalist operating system experiments based on BSD kernels. Focus on essential binaries.</p>
+                <p>Brutalist OS experiments. Strip the kernel to its absolute essentials.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">BSD</span>
@@ -284,11 +357,11 @@
             </div>
         </a>
 
-        <a href="https://github.com/dev1lsconf/tinytop" class="project-row">
+        <a href="https://github.com/dev1lsconf/tinytop" class="project-row reveal">
             <div class="project-number">03.</div>
             <div class="project-content">
                 <h2>TINYTOP</h2>
-                <p>System resource monitor that fits in your head and your terminal. Zero bloat.</p>
+                <p>Real-time system monitoring. If it doesn't fit in 100 lines, it's too big.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">Shell</span>
@@ -296,11 +369,11 @@
             </div>
         </a>
 
-        <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-row">
+        <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-row reveal">
             <div class="project-number">04.</div>
             <div class="project-content">
                 <h2>ELITOS TRADING</h2>
-                <p>Advanced financial terminal for technical analysis. No web-bloat, just raw data streams.</p>
+                <p>Financial analysis for the elite. Raw socket streams, no browser overhead.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">Fintech</span>
@@ -308,22 +381,22 @@
             </div>
         </a>
 
-        <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-row">
+        <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-row reveal">
             <div class="project-number">05.</div>
             <div class="project-content">
-                <h2>LA SAGRADA BIBLIA</h2>
-                <p>The text is the interface. Optimized for command-line reading and grep-based research.</p>
+                <h2>THE SCRIPTURE</h2>
+                <p>Knowledge architecture. Plain text is the ultimate durable format.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">Plain Text</span>
             </div>
         </a>
 
-        <a href="https://github.com/dev1lsconf/financial-panel" class="project-row">
+        <a href="https://github.com/dev1lsconf/financial-panel" class="project-row reveal">
             <div class="project-number">06.</div>
             <div class="project-content">
                 <h2>FINANCIAL PANEL</h2>
-                <p>A study in real-time data visualization using minimal resource footprints.</p>
+                <p>Visualizing markets without the noise. High contrast, high signal.</p>
             </div>
             <div class="project-tags">
                 <span class="tag">Analytics</span>
@@ -333,12 +406,36 @@
     </main>
 
     <footer>
-        <div class="footer-left">
-            <p>DEV1LS © 2027</p>
-            <p>EVIDENCE-BASED SOFTWARE DEVELOPMENT</p>
+        <div class="footer-left reveal">
+            <p>DEV1LS. SYSTEM © 2027</p>
+            <p>BUILT ON EVIDENCE.</p>
         </div>
-        <a href="https://github.com/dev1lsconf" class="contact-btn">Github Profile</a>
+        <a href="https://github.com/dev1lsconf" class="contact-btn reveal">Github Profile</a>
     </footer>
 
+    <script>
+        // --- INTERSECTION OBSERVER (Scroll Reveal) ---
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // --- STAGGERED REVEAL FOR LISTS ---
+        document.querySelectorAll('.projects-list .project-row').forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.1}s`;
+        });
+    </script>
 </body>
 </html>
