@@ -152,7 +152,22 @@
             mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, black 30%, transparent 100%);
             -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 45%, black 30%, transparent 100%);
             pointer-events: none;
+            transition: transform 0.2s ease-out;
+            will-change: transform;
         }
+        .hero-grid::before {
+            content: '';
+            position: absolute;
+            inset: -20%;
+            background: radial-gradient(
+                420px circle at var(--gx, 50%) var(--gy, 50%),
+                rgba(255,255,255,0.06),
+                transparent 60%
+            );
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .hero-grid.glow::before { opacity: 1; }
         .hero-ring {
             position: absolute;
             width: min(70vw, 900px);
@@ -165,9 +180,11 @@
             opacity: 0;
             animation: ringPulse 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
             pointer-events: none;
+            will-change: transform, opacity;
         }
-        .hero-ring:nth-child(2) { animation-delay: 2.3s; }
-        .hero-ring:nth-child(3) { animation-delay: 4.6s; }
+        .hero-ring:nth-of-type(2) { animation-delay: 0s; }
+        .hero-ring:nth-of-type(3) { animation-delay: 2.3s; }
+        .hero-ring:nth-of-type(4) { animation-delay: 4.6s; }
         @keyframes ringPulse {
             0% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.35); }
             100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
@@ -195,6 +212,9 @@
             opacity: 0;
             animation: fadeIn 0.8s 0.2s forwards;
         }
+        .eyebrow .scramble-done {
+            color: var(--text-dim);
+        }
         .eyebrow .dot {
             width: 6px;
             height: 6px;
@@ -218,6 +238,9 @@
             position: relative;
             --mx: 50%;
             --my: 50%;
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+            transform-style: preserve-3d;
         }
         .hero-headline .line {
             display: block;
@@ -854,15 +877,15 @@
 
     <main id="top">
         <section class="hero" aria-label="Introduction">
-            <div class="hero-grid" aria-hidden="true"></div>
-            <div class="hero-ring" aria-hidden="true"></div>
-            <div class="hero-ring" aria-hidden="true"></div>
-            <div class="hero-ring" aria-hidden="true"></div>
+            <div class="hero-grid" id="heroGrid" aria-hidden="true"></div>
+            <div class="hero-ring" data-depth="0.02" aria-hidden="true"></div>
+            <div class="hero-ring" data-depth="0.035" aria-hidden="true"></div>
+            <div class="hero-ring" data-depth="0.05" aria-hidden="true"></div>
 
             <div class="hero-inner">
                 <p class="eyebrow">
                     <span class="dot" aria-hidden="true"></span>
-                    <span>Full-stack developer / open tools</span>
+                    <span id="eyebrowText" data-text="Full-stack developer / open tools">Full-stack developer / open tools</span>
                 </p>
 
                 <h1 class="hero-headline" id="heroHeadline">
@@ -1139,9 +1162,10 @@
 
         revealItems.forEach((el) => observer.observe(el));
 
-        // Hero headline mouse spotlight
-        const headline = document.getElementById('heroHeadline');
         const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        // Hero headline mouse spotlight + tilt
+        const headline = document.getElementById('heroHeadline');
         if (headline && !prefersReduced) {
             const hero = headline.closest('.hero');
             hero.addEventListener('pointermove', (e) => {
@@ -1151,9 +1175,99 @@
                 headline.style.setProperty('--mx', x + 'px');
                 headline.style.setProperty('--my', y + 'px');
                 headline.classList.add('glow-active');
+
+                const nx = (x / rect.width - 0.5);
+                const ny = (y / rect.height - 0.5);
+                headline.style.transform = `perspective(1200px) rotateY(${nx * 4}deg) rotateX(${ny * -4}deg)`;
             });
             hero.addEventListener('pointerleave', () => {
                 headline.classList.remove('glow-active');
+                headline.style.transform = '';
+            });
+        }
+
+        // Hero parallax (grid + rings) + grid glow follow
+        const heroSection = document.querySelector('.hero');
+        const heroGrid = document.getElementById('heroGrid');
+        const heroRings = Array.from(document.querySelectorAll('.hero-ring[data-depth]'));
+        if (heroSection && !prefersReduced) {
+            let raf = null;
+            const onMove = (e) => {
+                if (raf) return;
+                raf = requestAnimationFrame(() => {
+                    raf = null;
+                    const r = heroSection.getBoundingClientRect();
+                    const nx = (e.clientX - r.left) / r.width - 0.5;
+                    const ny = (e.clientY - r.top) / r.height - 0.5;
+                    if (heroGrid) {
+                        heroGrid.style.transform = `translate(${nx * -18}px, ${ny * -18}px)`;
+                        heroGrid.style.setProperty('--gx', ((e.clientX - r.left) / r.width) * 100 + '%');
+                        heroGrid.style.setProperty('--gy', ((e.clientY - r.top) / r.height) * 100 + '%');
+                        heroGrid.classList.add('glow');
+                    }
+                    heroRings.forEach((ring) => {
+                        const d = parseFloat(ring.dataset.depth || '0.02');
+                        const tx = nx * d * 600;
+                        const ty = ny * d * 600;
+                        ring.style.marginLeft = tx + 'px';
+                        ring.style.marginTop = ty + 'px';
+                    });
+                });
+            };
+            heroSection.addEventListener('pointermove', onMove);
+            heroSection.addEventListener('pointerleave', () => {
+                if (heroGrid) {
+                    heroGrid.style.transform = '';
+                    heroGrid.classList.remove('glow');
+                }
+                heroRings.forEach((ring) => {
+                    ring.style.marginLeft = '';
+                    ring.style.marginTop = '';
+                });
+            });
+        }
+
+        // Eyebrow scramble/decode effect
+        const eyebrow = document.getElementById('eyebrowText');
+        if (eyebrow && !prefersReduced) {
+            const original = eyebrow.dataset.text || eyebrow.textContent;
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/._-';
+            let frame = 0;
+            const total = original.length;
+            const scramble = () => {
+                let out = '';
+                for (let i = 0; i < total; i++) {
+                    const ch = original[i];
+                    if (ch === ' ') { out += ' '; continue; }
+                    if (i < frame) { out += ch; }
+                    else { out += chars[Math.floor(Math.random() * chars.length)]; }
+                }
+                eyebrow.textContent = out;
+                frame += 0.5;
+                if (frame <= total) {
+                    requestAnimationFrame(scramble);
+                } else {
+                    eyebrow.textContent = original;
+                }
+            };
+            // start after the intro fade
+            setTimeout(() => requestAnimationFrame(scramble), 450);
+        }
+
+        // Magnetic buttons (hero area)
+        if (!prefersReduced) {
+            const magneticTargets = document.querySelectorAll('.hero-actions .btn');
+            magneticTargets.forEach((el) => {
+                el.style.transition = 'transform 0.2s ease-out, background 0.25s, color 0.25s, border-color 0.25s';
+                el.addEventListener('pointermove', (e) => {
+                    const r = el.getBoundingClientRect();
+                    const dx = e.clientX - (r.left + r.width / 2);
+                    const dy = e.clientY - (r.top + r.height / 2);
+                    el.style.transform = `translate(${dx * 0.18}px, ${dy * 0.18}px)`;
+                });
+                el.addEventListener('pointerleave', () => {
+                    el.style.transform = '';
+                });
             });
         }
     </script>
