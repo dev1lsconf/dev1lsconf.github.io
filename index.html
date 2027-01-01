@@ -111,8 +111,28 @@
     </section>
 
     <footer>
-        <p class="copyright">DEV1LS. SYSTEM © 2027 • Code is evidence</p>
-        <a href="https://github.com/dev1lsconf" class="contact">View on GitHub</a>
+        <div class="footer-content">
+            <div>
+                <p>DEV1LS. SYSTEM</p>
+                <p style="opacity: 0.6; font-size: 0.75rem;">© 2027 • Code is evidence</p>
+            </div>
+            <a href="https://github.com/dev1lsconf" class="footer-link">View on GitHub</a>
+        </div>
     </footer>
+    <style>
+        .footer-content { display: flex; justify-content: space-between; align-items: flex-end; }
+        .footer-link {
+            display: inline-block;
+            padding: 1rem 1.5rem;
+            text-decoration: none;
+            color: var(--fg);
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 1px solid var(--fg);
+        }
+        .footer-link:hover { background: var(--fg); color: var(--bg); }
+    </style>
+</body>
+</html>
 </body>
 </html>
