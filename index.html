@@ -5,98 +5,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DEV1LS — Code is Evidence</title>
     <meta name="description" content="Flm Harness, devOS, Tinytop, Elitos Trading Terminal, La Sagrada Biblia, Financial Panel">
-    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg: #ffffff; --fg: #000000; --muted: #555555; }
+        @media (prefers-color-scheme: dark) { :root { --bg: #000000; --fg: #ffffff; --muted: #999999; } }
+        body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; min-height: 100vh; }
+        nav { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 2rem; border-bottom: 1px solid var(--fg); z-index: 1000; }
+        nav a { text-decoration: none; color: var(--fg); }
+        .brand { font-weight: 800; font-size: 0.9rem; }
+        .contact { border: 1.5px solid var(--fg); padding: 0.4rem 1rem; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; }
+        .contact:hover { background: var(--fg); color: var(--bg); }
+        .hero { min-height: 100vh; padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
+        .hero h1 { font-size: 4rem; font-weight: 900; text-transform: uppercase; letter-spacing: -0.03em; }
+        @media(max-width: 600px) { .hero h1 { font-size: 2.5rem; } }
+        .hero p { font-size: 1.2rem; max-width: 48ch; color: var(--muted); }
+        .stats { display: flex; gap: 4rem; margin: 4rem 0; }
+        .stat { display: flex; flex-direction: column; }
+        .stat span:first-child { font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+        .stat span:last-child { font-size: 1.4rem; font-weight: 700; }
+        .projects { padding: 5rem 2rem; max-width: 1200px; margin: 0 auto; }
+        .section-title { display: flex; justify-content: space-between; align-items: center; padding: 0 2rem 2rem; font-weight: 700; font-size: 1rem; letter-spacing: 0.15em; }
+        .section-title::after { content: ''; flex-grow: 1; height: 1px; background: var(--fg); margin-left: 2rem; opacity: 0.3; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; padding: 0 2rem; }
+        .card { border: 1px solid var(--fg); padding: 2rem; text-decoration: none; color: var(--fg); }
+        .card:hover { border-color: var(--fg); }
+        .title { font-size: 1.25rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.8rem; }
+        .desc { font-size: 1rem; line-height: 1.5; color: var(--muted); }
+        .tags { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .tag { border: 1px solid var(--fg); padding: 0.25rem 0.6rem; font-size: 0.7rem; text-transform: uppercase; }
+        footer { padding: 4rem 2rem; border-top: 1px solid var(--fg); font-size: 0.9rem; }
+        .copyright { opacity: 0.6; }
+    </style>
 </head>
 <body>
-    <header>
-        <div class="header-brand"><a href="#">DEV1LS</a></div>
-        <a href="https://github.com/dev1lsconf" class="get-notified">GitHub</a>
-    </header>
+    <nav>
+        <span class="brand">DEV1LS</span>
+        <a href="https://github.com/dev1lsconf" class="contact">GitHub</a>
+    </nav>
 
     <section class="hero">
         <h1>Code is evidence.</h1>
         <p>Universal rules die in context. Full-stack developer building minimal systems and open tools.</p>
     </section>
 
-    <div class="evidence-section">
+    <div class="stats">
         <div class="stat"><span>01.</span><span>Selected Projects</span></div>
         <div class="stat"><span>02.</span><span>Your Context Matters</span></div>
         <div class="stat"><span>03.</span><span>Evidence-Based</span></div>
     </div>
 
-    <main>
-        <section class="projects-section">
-            <div class="section-title"><span>Selected Projects</span></div>
-            <div class="projects-grid">
-                <a href="https://github.com/dev1lsconf/flm-harness" class="project-card">
-                    <h2 class="project-title">FLM-HARNESS</h2>
-                    <p class="project-desc">FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs con aprobación de escritura.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">AI</span>
-                        <span class="project-tag">Blood</span>
-                        <span class="project-tag">TUI</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/devos" class="project-card">
-                    <h2 class="project-title">DEVOS</h2>
-                    <p class="project-desc">devOS: browser-first Linux desktop powered by unkernel (WebAssembly)</p>
-                    <div class="project-tags">
-                        <span class="project-tag">OS</span>
-                        <span class="project-tag">BSD</span>
-                        <span class="project-tag">WebAssembly</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/tinytop" class="project-card">
-                    <h2 class="project-title">TINYTOP</h2>
-                    <p class="project-desc">Monitor ligero en Rust (Axum + SQLite) con dashboard web</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Rust</span>
-                        <span class="project-tag">Server</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-card">
-                    <h2 class="project-title">ELITOS TRADING TERMINAL</h2>
-                    <p class="project-desc">Terminal de trading visual estilo cyberpunk/minimalista construida con Vite + React 19, lightweight-charts v5 y backend Flask + pandas/numpy.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Python</span>
-                        <span class="project-tag">React</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-card">
-                    <h2 class="project-title">LA SAGRADA BIBLIA</h2>
-                    <p class="project-desc">Biblia DHH 1994 PWA — Aplicación móvil offline para leer y buscar la Biblia Dios Habla Hoy 1994 en español. React 19 + Vite 8 + Tailwind 4 + Dexie/IndexedDB. Incluye 9 libros deuterocanónicos.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">PWA</span>
-                        <span class="project-tag">Bible</span>
-                    </div>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/financial-panel" class="project-card">
-                    <h2 class="project-title">FINANCIAL PANEL</h2>
-                    <p class="project-desc">Real-time financial dashboard with stocks, crypto, forex, technical analysis. https://headquater-c0598.containers.snapdeploy.app/ - link bajo demanda del administrador.</p>
-                    <div class="project-tags">
-                        <span class="project-tag">Finance</span>
-                        <span class="project-tag">React</span>
-                    </div>
-                </a>
-            </div>
-        </section>
-    </main>
+    <section class="projects">
+        <div class="section-title"><span>Selected Projects</span></div>
+        <div class="grid">
+            <a href="https://github.com/dev1lsconf/flm-harness" class="card">
+                <h2 class="title">FLM-HARNESS</h2>
+                <p class="desc">FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood.</p>
+                <div class="tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">Blood</span>
+                    <span class="tag">TUI</span>
+                </div>
+            </a>
+            <a href="https://github.com/dev1lsconf/devos" class="card">
+                <h2 class="title">DEVOS</h2>
+                <p class="desc">devOS: browser-first Linux desktop powered by unkernel (WebAssembly)</p>
+                <div class="tags">
+                    <span class="tag">OS</span>
+                    <span class="tag">BSD</span>
+                    <span class="tag">WebAssembly</span>
+                </div>
+            </a>
+            <a href="https://github.com/dev1lsconf/tinytop" class="card">
+                <h2 class="title">TINYTOP</h2>
+                <p class="desc">Monitor ligero en Rust (Axum + SQLite) con dashboard web</p>
+                <div class="tags">
+                    <span class="tag">Rust</span>
+                    <span class="tag">Server</span>
+                </div>
+            </a>
+            <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="card">
+                <h2 class="title">ELITOS TRADING TERMINAL</h2>
+                <p class="desc">Terminal de trading visual estilo cyberpunk construida con Vite + React + Flask</p>
+                <div class="tags">
+                    <span class="tag">Python</span>
+                    <span class="tag">React</span>
+                </div>
+            </a>
+            <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="card">
+                <h2 class="title">LA SAGRADA BIBLIA</h2>
+                <p class="desc">Biblia DHH 1994 PWA — Aplicación móvil offline para leer la Biblia</p>
+                <div class="tags">
+                    <span class="tag">PWA</span>
+                    <span class="tag">Bible</span>
+                </div>
+            </a>
+            <a href="https://github.com/dev1lsconf/financial-panel" class="card">
+                <h2 class="title">FINANCIAL PANEL</h2>
+                <p class="desc">Real-time financial dashboard with stocks, crypto, forex, technical analysis</p>
+                <div class="tags">
+                    <span class="tag">Finance</span>
+                    <span class="tag">React</span>
+                </div>
+            </a>
+        </div>
+    </section>
 
     <footer>
-        <div class="footer-content">
-            <div>
-                <div>DEV1LS. SYSTEM</div>
-                <div style="margin-top: 0.5rem; font-size: 0.75rem; color: var(--muted);">© 2027 • Code is evidence</div>
-            </div>
-            <a href="https://github.com/dev1lsconf" class="github-link">View on GitHub</a>
-        </div>
+        <p class="copyright">DEV1LS. SYSTEM © 2027 • Code is evidence</p>
+        <a href="https://github.com/dev1lsconf" class="contact">View on GitHub</a>
     </footer>
-
-    <script src="js/main.js"></script>
 </body>
 </html>
