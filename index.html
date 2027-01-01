@@ -215,10 +215,14 @@
             line-height: 0.86;
             letter-spacing: -0.015em;
             margin-bottom: 2.5rem;
+            position: relative;
+            --mx: 50%;
+            --my: 50%;
         }
         .hero-headline .line {
             display: block;
             overflow: hidden;
+            padding-bottom: 0.04em;
         }
         .hero-headline .line-inner {
             display: inline-block;
@@ -230,14 +234,87 @@
         .hero-headline .line:nth-child(3) .line-inner { animation-delay: 0.75s; }
         @keyframes slideUp { to { transform: translateY(0); } }
 
+        /* Shine sweep on solid text */
+        .shine-text {
+            background: linear-gradient(
+                115deg,
+                #f5f5f5 0%,
+                #f5f5f5 38%,
+                #7a7a7a 48%,
+                #ffffff 50%,
+                #7a7a7a 52%,
+                #f5f5f5 62%,
+                #f5f5f5 100%
+            );
+            background-size: 250% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shineSweep 7s cubic-bezier(0.2, 0.8, 0.2, 1) 2s infinite;
+        }
+        @keyframes shineSweep {
+            0% { background-position: 100% 0; }
+            28% { background-position: 0% 0; }
+            100% { background-position: 0% 0; }
+        }
+
+        /* Mouse spotlight over the headline */
+        .hero-headline::after {
+            content: '';
+            position: absolute;
+            inset: -10% -5%;
+            background: radial-gradient(
+                420px circle at var(--mx) var(--my),
+                rgba(255,255,255,0.08),
+                transparent 55%
+            );
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            mix-blend-mode: screen;
+        }
+        .hero-headline.glow-active::after { opacity: 1; }
+
         .outline {
             color: transparent;
             -webkit-text-stroke: 1px var(--text);
             text-stroke: 1px var(--text);
+            position: relative;
+            display: inline-block;
+            transition: text-shadow 0.3s ease;
         }
+        /* Fill reveal on hover */
+        .outline::before {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            color: var(--text);
+            -webkit-text-stroke: 0;
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .hero-headline:hover .outline::before {
+            clip-path: inset(0 0 0 0);
+        }
+        .hero-headline:hover .outline {
+            text-shadow: 0 0 40px rgba(255,255,255,0.12);
+        }
+
+        /* Subtle flicker on the dot */
         .hero-headline .dot {
             color: var(--text-dim);
             -webkit-text-stroke: 0;
+            display: inline-block;
+            animation: dotFlicker 4s steps(1, end) infinite;
+        }
+        @keyframes dotFlicker {
+            0%, 100% { opacity: 1; transform: translate(0,0); text-shadow: none; }
+            92% { opacity: 1; transform: translate(0,0); text-shadow: none; }
+            93% { opacity: 0.2; transform: translate(-2px, 1px); text-shadow: -2px 0 rgba(255,255,255,0.35); }
+            94% { opacity: 1; transform: translate(2px, -1px); text-shadow: 2px 0 rgba(255,255,255,0.2); }
+            95% { opacity: 0.6; transform: translate(-1px, 0); text-shadow: none; }
+            96% { opacity: 1; transform: translate(0,0); text-shadow: none; }
         }
         .hero-sub {
             font-size: clamp(1rem, 2vw, 1.25rem);
@@ -755,6 +832,8 @@
             .reveal { opacity: 1; transform: none; }
             .hero-headline .line-inner { transform: none; }
             .eyebrow, .hero-sub, .hero-actions { opacity: 1; }
+            .shine-text { animation: none; background-position: 0 0; }
+            .hero-headline::after { display: none; }
         }
     </style>
 </head>
@@ -786,9 +865,9 @@
                     <span>Full-stack developer / open tools</span>
                 </p>
 
-                <h1 class="hero-headline">
-                    <span class="line"><span class="line-inner">CODE IS</span></span>
-                    <span class="line"><span class="line-inner">THE <span class="outline">EVIDENCE</span><span class="dot">.</span></span></span>
+                <h1 class="hero-headline" id="heroHeadline">
+                    <span class="line"><span class="line-inner"><span class="shine-text">CODE IS</span></span></span>
+                    <span class="line"><span class="line-inner"><span class="shine-text">THE </span><span class="outline" data-text="EVIDENCE">EVIDENCE</span><span class="dot">.</span></span></span>
                 </h1>
 
                 <p class="hero-sub">
@@ -1059,6 +1138,24 @@
         }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
         revealItems.forEach((el) => observer.observe(el));
+
+        // Hero headline mouse spotlight
+        const headline = document.getElementById('heroHeadline');
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (headline && !prefersReduced) {
+            const hero = headline.closest('.hero');
+            hero.addEventListener('pointermove', (e) => {
+                const rect = headline.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                headline.style.setProperty('--mx', x + 'px');
+                headline.style.setProperty('--my', y + 'px');
+                headline.classList.add('glow-active');
+            });
+            hero.addEventListener('pointerleave', () => {
+                headline.classList.remove('glow-active');
+            });
+        }
     </script>
 </body>
 </html>
