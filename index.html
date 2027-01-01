@@ -3,15 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dev1ls — Portafolio</title>
-    <meta name="description" content="dev1ls — Desarrollador full-stack, BSD & Linux user.">
+    <title>DEV1LS — Evidence-based Development</title>
+    <meta name="description" content="Desarrollador full-stack, BSD & Linux user.">
     <style>
         :root {
             --bg: #ffffff;
             --fg: #000000;
             --muted: #666666;
             --border: #000000;
-            --hover-bg: #f5f5f5;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
         }
 
         @media (prefers-color-scheme: dark) {
@@ -20,7 +21,6 @@
                 --fg: #ffffff;
                 --muted: #999999;
                 --border: #ffffff;
-                --hover-bg: #111111;
             }
         }
 
@@ -33,179 +33,312 @@
         body {
             background-color: var(--bg);
             color: var(--fg);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.5;
-            padding: clamp(2rem, 10vw, 5rem) 1rem;
+            font-family: var(--font-sans);
+            line-height: 1.4;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
             align-items: center;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid var(--border);
+            font-weight: 800;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
         }
 
-        .container {
-            max-width: 800px;
-            width: 100%;
+        nav a {
+            text-decoration: none;
+            color: var(--fg);
         }
 
-        header {
-            border-bottom: 4px solid var(--border);
-            padding-bottom: 2rem;
-            margin-bottom: 3rem;
-            text-align: left;
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            font-weight: 900;
+        .nav-right {
+            border: 1.5px solid var(--border);
+            padding: 0.4rem 0.8rem;
             text-transform: uppercase;
-            letter-spacing: -0.04em;
-            line-height: 0.9;
-            margin-bottom: 1rem;
         }
 
-        .subtitle {
-            font-size: 1.2rem;
+        /* --- HERO --- */
+        .hero {
+            padding: clamp(3rem, 10vh, 8rem) 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 12vw, 7rem);
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: uppercase;
+            letter-spacing: -0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            max-width: 45ch;
             font-weight: 500;
-            color: var(--muted);
         }
 
-        .section-label {
-            display: inline-block;
+        /* --- STATS BAR --- */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .stat-item {
+            padding: 2rem;
+            border-right: 1px solid var(--border);
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .section-header {
+            padding: 1.5rem 2rem;
             background: var(--fg);
             color: var(--bg);
-            padding: 0.2rem 0.6rem;
-            font-size: 0.75rem;
-            font-weight: 800;
+            font-weight: 900;
             text-transform: uppercase;
-            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
         }
 
         .projects-list {
-            display: flex;
-            flex-direction: column;
-            gap: 0;
+            width: 100%;
         }
 
-        .project-item {
+        .project-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 200px;
+            padding: 3rem 2rem;
+            border-bottom: 1px solid var(--border);
             text-decoration: none;
             color: var(--fg);
-            display: block;
-            padding: 2rem 0;
-            border-bottom: 1px solid var(--border);
-            transition: background 0.2s ease;
+            transition: background 0.1s ease;
         }
 
-        .project-item:first-child {
-            border-top: 1px solid var(--border);
+        .project-row:hover {
+            background: rgba(128, 128, 128, 0.05);
         }
 
-        .project-item:hover {
-            background-color: var(--hover-bg);
+        .project-number {
+            font-family: var(--font-mono);
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--muted);
         }
 
-        .project-header {
+        .project-content h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.03em;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 60ch;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: flex-end;
+            align-items: flex-start;
+        }
+
+        .tag {
+            border: 1px solid var(--border);
+            padding: 0.2rem 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 4rem 2rem;
             display: flex;
             justify-content: space-between;
-            align-items: baseline;
+            align-items: flex-end;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .footer-left p {
             margin-bottom: 0.5rem;
         }
 
-        .project-name {
-            font-size: 1.5rem;
-            font-weight: 800;
-            letter-spacing: -0.02em;
+        .contact-btn {
+            background: var(--fg);
+            color: var(--bg);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-weight: 900;
+            display: inline-block;
         }
 
-        .project-meta {
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.8rem;
-            color: var(--muted);
-        }
-
-        .project-description {
-            font-size: 1rem;
-            color: var(--muted);
-            max-width: 600px;
-        }
-
-        footer {
-            margin-top: 4rem;
-            font-size: 0.8rem;
-            color: var(--muted);
-            text-align: left;
-            border-top: 1px solid var(--border);
-            padding-top: 2rem;
-        }
-
-        @media (max-width: 600px) {
-            h1 { font-size: 2.5rem; }
-            .project-header { flex-direction: column; }
+        @media (max-width: 768px) {
+            .project-row {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 2rem;
+            }
+            .project-tags {
+                justify-content: flex-start;
+            }
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            .stat-item {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 2rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="section-label">Developer</div>
-            <h1>DEV1LS</h1>
-            <p class="subtitle">Full-stack developer / BSD & Linux enthusiast.</p>
-        </header>
 
-        <main>
-            <div class="section-label">Selected Projects</div>
-            <div class="projects-list">
-                <a href="https://github.com/dev1lsconf/flm-harness" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">flm-harness</span>
-                        <span class="project-meta">Blood / TUI / AI</span>
-                    </div>
-                    <p class="project-description">Harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs.</p>
-                </a>
+    <nav>
+        <a href="#">DEV1LS. SYSTEM</a>
+        <a href="mailto:dev1ls@sdf.org" class="nav-right">Contact</a>
+    </nav>
 
-                <a href="https://github.com/dev1lsconf/devos" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">devos</span>
-                        <span class="project-meta">OS / BSD</span>
-                    </div>
-                    <p class="project-description">Sistema operativo minimalista basado en BSD, enfocado en simplicidad y rendimiento.</p>
-                </a>
+    <section class="hero">
+        <h1>Code is evidence.<br>Universal rules die in context.</h1>
+        <p>Full-stack developer focused on minimalist systems, BSD internals, and evidence-based software architecture.</p>
+    </section>
 
-                <a href="https://github.com/dev1lsconf/tinytop" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">tinytop</span>
-                        <span class="project-meta">Shell / Tools</span>
-                    </div>
-                    <p class="project-description">Monitor del sistema minimalista escrito en Shell para sistemas POSIX.</p>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">elitos-trading-terminal</span>
-                        <span class="project-meta">Fintech / TUI</span>
-                    </div>
-                    <p class="project-description">Terminal de trading avanzada para análisis técnico directamente desde la línea de comandos.</p>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">la-sagrada-biblia</span>
-                        <span class="project-meta">Text / Plain</span>
-                    </div>
-                    <p class="project-description">Versión de la biblia sagrada optimizada para lectura en texto plano y terminal.</p>
-                </a>
-
-                <a href="https://github.com/dev1lsconf/financial-panel" class="project-item">
-                    <div class="project-header">
-                        <span class="project-name">financial-panel</span>
-                        <span class="project-meta">Data / Analytics</span>
-                    </div>
-                    <p class="project-description">Panel financiero para visualización y seguimiento de activos en tiempo real.</p>
-                </a>
-            </div>
-        </main>
-
-        <footer>
-            <p>&copy; 2027 DEV1LS — No tracking. No cookies. Just code.</p>
-        </footer>
+    <div class="stats-bar">
+        <div class="stat-item">
+            <span class="stat-label">01. OS Preferred</span>
+            <span class="stat-value">OpenBSD / Linux</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">02. Philosophy</span>
+            <span class="stat-value">Minimalism</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-label">03. Language</span>
+            <span class="stat-value">C / Blood / Shell</span>
+        </div>
     </div>
+
+    <div class="section-header">Selected Evidence / Projects</div>
+
+    <main class="projects-list">
+        <a href="https://github.com/dev1lsconf/flm-harness" class="project-row">
+            <div class="project-number">01.</div>
+            <div class="project-content">
+                <h2>FLM-HARNESS</h2>
+                <p>Fast, Lean, Minimal AI agent harness. Built for performance and terminal-first workflows.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">AI</span>
+                <span class="tag">Blood</span>
+                <span class="tag">TUI</span>
+            </div>
+        </a>
+
+        <a href="https://github.com/dev1lsconf/devos" class="project-row">
+            <div class="project-number">02.</div>
+            <div class="project-content">
+                <h2>DEVOS</h2>
+                <p>Brutalist operating system experiments based on BSD kernels. Focus on essential binaries.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">BSD</span>
+                <span class="tag">Kernel</span>
+            </div>
+        </a>
+
+        <a href="https://github.com/dev1lsconf/tinytop" class="project-row">
+            <div class="project-number">03.</div>
+            <div class="project-content">
+                <h2>TINYTOP</h2>
+                <p>System resource monitor that fits in your head and your terminal. Zero bloat.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">Shell</span>
+                <span class="tag">POSIX</span>
+            </div>
+        </a>
+
+        <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-row">
+            <div class="project-number">04.</div>
+            <div class="project-content">
+                <h2>ELITOS TRADING</h2>
+                <p>Advanced financial terminal for technical analysis. No web-bloat, just raw data streams.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">Fintech</span>
+                <span class="tag">Data</span>
+            </div>
+        </a>
+
+        <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-row">
+            <div class="project-number">05.</div>
+            <div class="project-content">
+                <h2>LA SAGRADA BIBLIA</h2>
+                <p>The text is the interface. Optimized for command-line reading and grep-based research.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">Plain Text</span>
+            </div>
+        </a>
+
+        <a href="https://github.com/dev1lsconf/financial-panel" class="project-row">
+            <div class="project-number">06.</div>
+            <div class="project-content">
+                <h2>FINANCIAL PANEL</h2>
+                <p>A study in real-time data visualization using minimal resource footprints.</p>
+            </div>
+            <div class="project-tags">
+                <span class="tag">Analytics</span>
+                <span class="tag">Real-time</span>
+            </div>
+        </a>
+    </main>
+
+    <footer>
+        <div class="footer-left">
+            <p>DEV1LS © 2027</p>
+            <p>EVIDENCE-BASED SOFTWARE DEVELOPMENT</p>
+        </div>
+        <a href="https://github.com/dev1lsconf" class="contact-btn">Github Profile</a>
+    </footer>
+
 </body>
 </html>
