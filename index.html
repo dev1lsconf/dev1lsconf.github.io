@@ -3,234 +3,209 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>dev1ls — Proyectos</title>
+    <title>dev1ls — Portafolio</title>
     <meta name="description" content="dev1ls — Desarrollador full-stack, BSD & Linux user.">
-    <meta property="og:title" content="dev1ls">
-    <meta property="og:description" content="Proyectos de código abierto">
-    <meta property="og:image" content="logo.png">
-    <meta property="og:url" content="https://dev1lsconf.github.io">
-    <meta property="og:type" content="website">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👹</text></svg>">
     <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #000000;
+            --muted: #666666;
+            --border: #000000;
+            --hover-bg: #f5f5f5;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #000000;
+                --fg: #ffffff;
+                --muted: #999999;
+                --border: #ffffff;
+                --hover-bg: #111111;
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        :root {
-            --bg: #ffffff;
-            --fg: #111111;
-            --muted: #555555;
-            --line: #e0e0e0;
-            --accent: #000000;
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #000000;
-                --fg: #e0e0e0;
-                --muted: #aaaaaa;
-                --line: #333333;
-                --accent: #ffffff;
-            }
-        }
-
-        html {
+        body {
             background-color: var(--bg);
             color: var(--fg);
-        }
-
-        body {
-            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            padding: clamp(2rem, 10vw, 5rem) 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: flex-start;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            padding: clamp(2rem, 8vh, 5rem) 1rem 2rem;
-            gap: clamp(1rem, 3vh, 2rem);
         }
 
-        .header {
-            text-align: center;
-            flex-shrink: 0;
-        }
-
-        .logo {
-            font-size: clamp(2.5rem, 8vw, 5rem);
-            font-weight: 800;
-            letter-spacing: -0.02em;
-            color: var(--fg);
-            user-select: none;
-            line-height: 1;
-            margin-bottom: clamp(0.5rem, 1.5vh, 1rem);
-        }
-
-        .bio {
-            font-size: clamp(0.85rem, 2vw, 1rem);
-            color: var(--muted);
-            font-weight: 400;
-        }
-
-        .avatar {
-            width: clamp(100px, 10vw, 150px);
-            height: clamp(100px, 10vw, 150px);
-            border-radius: 50%;
-            object-fit: cover;
-            border: 1px solid var(--line);
-            flex-shrink: 0;
-            margin-bottom: clamp(1rem, 2vh, 1.5rem);
-            transition: opacity 0.2s ease;
-        }
-
-        .avatar:hover {
-            opacity: 0.8;
-        }
-
-        .section {
+        .container {
+            max-width: 800px;
             width: 100%;
-            max-width: 900px;
-            padding: 0 1rem;
         }
 
-        .section-title {
-            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
-            letter-spacing: clamp(0.5px, 0.2vw, 2px);
+        header {
+            border-bottom: 4px solid var(--border);
+            padding-bottom: 2rem;
+            margin-bottom: 3rem;
+            text-align: left;
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 900;
             text-transform: uppercase;
-            color: var(--muted);
-            margin-bottom: clamp(1rem, 3vh, 1.5rem);
-            text-align: center;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
             font-weight: 500;
-            tracking-width: 0.5px;
+            color: var(--muted);
         }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(clamp(200px, 40vw, 280px), 1fr));
-            gap: clamp(1rem, 2vw, 1.5rem);
-            width: 100%;
+        .section-label {
+            display: inline-block;
+            background: var(--fg);
+            color: var(--bg);
+            padding: 0.2rem 0.6rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
         }
 
-        .project-card {
-            background: var(--bg);
-            border: 1px solid var(--line);
-            border-radius: clamp(8px, 1.5vw, 12px);
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .project-item {
             text-decoration: none;
             color: var(--fg);
-            transition: all 0.2s ease;
-            padding: clamp(1rem, 2vw, 1.5rem);
+            display: block;
+            padding: 2rem 0;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+
+        .project-item:first-child {
+            border-top: 1px solid var(--border);
+        }
+
+        .project-item:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .project-header {
             display: flex;
-            flex-direction: column;
-            gap: clamp(0.5rem, 1.5vw, 1rem);
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
         }
 
-        .project-card:hover {
-            border-color: var(--accent);
-            box-shadow: 0 4px 12px clamp(1px, 0.5vw, 2px) rgba(0, 0, 0, 0.05);
+        .project-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
         }
 
-        @media (prefers-color-scheme: dark) {
-            .project-card:hover {
-                box-shadow: 0 4px 12px clamp(1px, 0.5vw, 2px) rgba(255, 255, 255, 0.05);
-            }
-        }
-
-        .project-card-name {
-            font-weight: 600;
-            font-size: clamp(0.8rem, 1.5vw, 1rem);
-            line-height: 1.3;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .project-card-description {
-            font-size: clamp(0.65rem, 1.2vw, 0.85rem);
+        .project-meta {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.8rem;
             color: var(--muted);
-            line-height: 1.4;
-            flex-grow: 1;
         }
 
-        .project-card-lang {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.3rem;
-            font-size: clamp(0.55rem, 1vw, 0.75rem);
+        .project-description {
+            font-size: 1rem;
             color: var(--muted);
-            font-weight: 500;
+            max-width: 600px;
         }
 
-        .lang-dot {
-            width: clamp(6px, 0.8vw, 8px);
-            height: clamp(6px, 0.8vw, 8px);
-            border-radius: 50%;
-            background: var(--line);
-            flex-shrink: 0;
+        footer {
+            margin-top: 4rem;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: left;
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
         }
 
-        @media (prefers-color-scheme: dark) {
-            .lang-dot {
-                background: var(--muted);
-            }
-        }
-
-        @media (max-width: 480px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-                gap: 1rem;
-            }
+        @media (max-width: 600px) {
+            h1 { font-size: 2.5rem; }
+            .project-header { flex-direction: column; }
         }
     </style>
 </head>
 <body>
-    <img class="avatar" src="logo.png" alt="dev1ls" loading="lazy">
-    <div class="header">
-        <div class="logo">dev1ls</div>
-        <div class="bio">Developer · bsd & linux</div>
-    </div>
+    <div class="container">
+        <header>
+            <div class="section-label">Developer</div>
+            <h1>DEV1LS</h1>
+            <p class="subtitle">Full-stack developer / BSD & Linux enthusiast.</p>
+        </header>
 
-    <div class="section">
-        <div class="section-title">proyectos</div>
-        <div class="projects-grid" id="projectsGrid"></div>
-    </div>
-
-    <script>
-        async function loadProjects() {
-            const featuredProjects = [
-                { id: 'flm-harness', name: 'flm-harness', description: 'FLM (Fast, Lean, Minimal) — harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs con aprobación de escritura.' },
-                { id: 'devos', name: 'devos', description: 'Sistema operativo minimalista basado en BSD.' },
-                { id: 'tinytop', name: 'tinytop', description: 'Monitor del sistema minimalista escrito en Shell.' },
-                { id: 'elitos-trading-terminal', name: 'elitos-trading-terminal', description: 'Terminal de trading para análisis técnico.' },
-                { id: 'la-sagrada-biblia', name: 'la-sagrada-biblia', description: 'Biblia sagrada accesible en texto plano.' },
-                { id: 'financial-panel', name: 'financial-panel', description: 'Panel financiero para visualización de datos.' }
-            ];
-
-            const grid = document.getElementById('projectsGrid');
-
-            featuredProjects.forEach(project => {
-                const card = document.createElement('a');
-                card.className = 'project-card';
-                card.href = `https://github.com/dev1lsconf/${project.id}`;
-                card.target = '_blank';
-                card.rel = 'noopener noreferrer';
-                card.innerHTML = `
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <span class="project-card-name">${project.name}</span>
+        <main>
+            <div class="section-label">Selected Projects</div>
+            <div class="projects-list">
+                <a href="https://github.com/dev1lsconf/flm-harness" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">flm-harness</span>
+                        <span class="project-meta">Blood / TUI / AI</span>
                     </div>
-                    <p class="project-card-description">${project.description}</p>
-                    <div class="project-card-lang">
-                        <span class="lang-dot"></span>
-                        <span>Open Source</span>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+                    <p class="project-description">Harness de agentes para terminal escrito en Blood: binario único, TUI, router OpenAI-compatible y panel de diffs.</p>
+                </a>
 
-        document.addEventListener('DOMContentLoaded', () => {
-            loadProjects();
-        });
-    </script>
+                <a href="https://github.com/dev1lsconf/devos" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">devos</span>
+                        <span class="project-meta">OS / BSD</span>
+                    </div>
+                    <p class="project-description">Sistema operativo minimalista basado en BSD, enfocado en simplicidad y rendimiento.</p>
+                </a>
+
+                <a href="https://github.com/dev1lsconf/tinytop" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">tinytop</span>
+                        <span class="project-meta">Shell / Tools</span>
+                    </div>
+                    <p class="project-description">Monitor del sistema minimalista escrito en Shell para sistemas POSIX.</p>
+                </a>
+
+                <a href="https://github.com/dev1lsconf/elitos-trading-terminal" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">elitos-trading-terminal</span>
+                        <span class="project-meta">Fintech / TUI</span>
+                    </div>
+                    <p class="project-description">Terminal de trading avanzada para análisis técnico directamente desde la línea de comandos.</p>
+                </a>
+
+                <a href="https://github.com/dev1lsconf/la-sagrada-biblia" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">la-sagrada-biblia</span>
+                        <span class="project-meta">Text / Plain</span>
+                    </div>
+                    <p class="project-description">Versión de la biblia sagrada optimizada para lectura en texto plano y terminal.</p>
+                </a>
+
+                <a href="https://github.com/dev1lsconf/financial-panel" class="project-item">
+                    <div class="project-header">
+                        <span class="project-name">financial-panel</span>
+                        <span class="project-meta">Data / Analytics</span>
+                    </div>
+                    <p class="project-description">Panel financiero para visualización y seguimiento de activos en tiempo real.</p>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2027 DEV1LS — No tracking. No cookies. Just code.</p>
+        </footer>
+    </div>
 </body>
 </html>
