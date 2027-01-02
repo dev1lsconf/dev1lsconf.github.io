@@ -1,35 +1,37 @@
 # DEV1LS — Code is Evidence
 
-Sitio web personal y portafolio de **dev1ls** (DEV1LS): desarrollador full-stack, usuario de BSD/Linux, interesado en sistemas mínimos, herramientas open source y redes.
+Soy **dev1ls** (DEV1LS), desarrollador full-stack y usuario de BSD/Linux interesado en sistemas mínimos, herramientas open source y redes. Este es mi sitio web personal y mi portafolio.
 
-- **Sitio en vivo:** <https://dev1lsconf.github.io/>
-- **Repositorio:** <https://github.com/dev1lsconf/dev1lsconf.github.io>
+- **Mi sitio en vivo:** <https://dev1lsconf.github.io/>
+- **Mi repositorio:** <https://github.com/dev1lsconf/dev1lsconf.github.io>
 
-Es una sola página estática construida a mano: **HTML + CSS + JavaScript vanilla en un único `index.html`**, sin frameworks, sin paso de build y sin dependencias de npm.
+Construí el sitio a mano como una sola página estática: **HTML + CSS + JavaScript vanilla en un único `index.html`**, sin frameworks, sin paso de build y sin dependencias de npm.
 
-## Contenido
+## Lo que incluye
 
-- **Hero** con presentación, eslogan y llamadas a la acción.
+- **Hero** con mi presentación, el eslogan y llamadas a la acción.
 - **Franja de principios** con tres notas: enfoque, mentalidad y estándar.
 - **Selected Work**: seis proyectos en tarjetas estáticas. El primero (FLM-HARNESS) es una tarjeta destacada a todo el ancho; en escritorio el resto se presenta como filas compactas en una sola columna y en móvil como tarjetas apiladas.
-- **About**: declaración de principios, biografía y cuatro principios de trabajo.
-- **CTA de contacto** hacia GitHub y pie de página.
-- **`twtxt.txt`**: feed de microblog en texto plano en formato twtxt.
+- **About**: mi declaración de principios, mi biografía y cuatro principios de trabajo.
+- **CTA de contacto** hacia mi GitHub y pie de página.
+- **`twtxt.txt`**: mi feed de microblog en texto plano en formato twtxt.
 
-> Los proyectos y enlaces están definidos directamente en el HTML. Esta versión **no** consume la API de GitHub ni genera las tarjetas dinámicamente.
+> Los proyectos y los enlaces están definidos directamente en el HTML. Esta versión **no** consume la API de GitHub ni genera las tarjetas dinámicamente.
 
 ## Diseño e interacción
 
-- Estética editorial en blanco y negro con paleta oscura monocroma mediante variables CSS en `:root`.
-- Tipografías de Google Fonts: **Bebas Neue** (titulares), **Space Mono** (etiquetas/mono) e **Inter** (texto).
-- Animación de entrada del titular y revelado de secciones al hacer scroll con `IntersectionObserver`.
-- Hero con parallax de la grilla y los anillos, más un glow que sigue al cursor.
-- Botones del hero con efecto magnético y estados hover en tarjetas y enlaces.
-- Diseño responsive con breakpoints en `1100px`, `900px` y `760px`.
+- Trabajé una estética editorial en blanco y negro con paleta oscura monocroma mediante variables CSS en `:root`.
+- Uso tipografías de Google Fonts: **Bebas Neue** (titulares), **Space Mono** (etiquetas/mono) e **Inter** (texto).
+- El titular tiene animación de entrada y las secciones se revelan al hacer scroll con `IntersectionObserver`.
+- El hero incluye parallax de la grilla y los anillos, además de un glow que sigue al cursor.
+- Los botones del hero tienen efecto magnético y las tarjetas y enlaces tienen estados hover.
+- Es responsive, con breakpoints en `1100px`, `900px` y `760px`.
 - Respeta `prefers-reduced-motion`: reduce las animaciones al mínimo.
-- Markup semántico (`header`, `nav`, `main`, `section`, `footer`) y elementos decorativos marcados con `aria-hidden`.
+- El markup es semántico (`header`, `nav`, `main`, `section`, `footer`) y marqué los elementos decorativos con `aria-hidden`.
 
 ## Estructura
+
+Así organicé el repositorio:
 
 ```
 .
@@ -38,13 +40,13 @@ Es una sola página estática construida a mano: **HTML + CSS + JavaScript vanil
 │       └── pages.yml        # Publica el sitio en GitHub Pages
 ├── index.html               # Todo el sitio: HTML, CSS y JS
 ├── logo.png                 # Logo (disponible en /logo.png; no referenciado dentro de index.html)
-├── twtxt.txt                # Feed twtxt (microblog en texto plano)
+├── twtxt.txt                # Mi feed twtxt
 └── README.md
 ```
 
 ## Desarrollo local
 
-No hay que instalar nada. Sirve la raíz con cualquier servidor estático:
+No necesitas instalar nada. Sirve la raíz con cualquier servidor estático:
 
 ```bash
 python3 -m http.server 8000
@@ -56,7 +58,7 @@ Abre <http://localhost:8000>.
 
 ## Despliegue
 
-Cada push a `main` ejecuta [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
+Configuré el deploy con GitHub Actions. Cada push a `main` ejecuta [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
 1. Checkout del repositorio.
 2. Configuración de GitHub Pages.
@@ -67,7 +69,7 @@ Requisito: en **Settings → Pages → Build and deployment → Source** debe es
 
 ## Personalización
 
-Todo el sitio vive en `index.html`:
+Todo el sitio vive en `index.html`. Si quieres cambiar algo:
 
 - **Colores**: variables `--bg`, `--bg-elev`, `--text`, `--text-dim`, `--line`, etc. en el bloque `:root`.
 - **Tipografías**: el `<link>` de Google Fonts y las reglas `font-family`.
@@ -78,4 +80,4 @@ Todo el sitio vive en `index.html`:
 
 ## Licencia
 
-El README anterior indicaba **MIT**, pero el repositorio no incluye un archivo `LICENSE`. Para que esa licencia sea efectiva, agrega un archivo `LICENSE` con el texto de la licencia MIT y el nombre del autor.
+La versión anterior de este README declaraba **MIT**, pero el repositorio no incluye un archivo `LICENSE`. Para que esa licencia sea efectiva, debo agregar un `LICENSE` con el texto de la licencia MIT y mi nombre.
