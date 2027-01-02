@@ -556,8 +556,8 @@ nav.scrolled {
 /* About / philosophy */
 .about-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.5rem;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 4rem;
     align-items: start;
 }
 .about-statement {
@@ -571,7 +571,6 @@ nav.scrolled {
 .about-body {
     border-top: 1px solid var(--line);
     padding-top: 2rem;
-    max-width: 720px;
 }
 .about-body p {
     font-size: 1.05rem;
