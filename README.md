@@ -16,7 +16,6 @@ Luego abre http://localhost:8000. También funciona con `npx serve .`.
 
 - `index.html`: el sitio completo.
 - `twtxt.txt`: mi feed de twtxt en texto plano.
-- `.github/workflows/pages.yml`: el workflow que publica el sitio en GitHub Pages.
 - `logo.png`: el logo, por si hace falta.
 
 ## Modificar el sitio
@@ -26,10 +25,6 @@ Casi todo se edita directo en `index.html`:
 - Los proyectos están en `<section id="work">`; cada uno es una `<a class="project-card">`.
 - Los colores están en las variables `:root`.
 - El texto grande del hero está en `.hero-headline`.
-
-## Deploy
-
-Hago push a `main` y GitHub Actions se encarga del resto. El workflow está en `.github/workflows/pages.yml`.
 
 ## Licencia
 
