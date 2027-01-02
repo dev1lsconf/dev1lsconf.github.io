@@ -76,4 +76,23 @@ if (!prefersReduced) {
         });
     });
 }
+
+// Hero content scroll exit parallax + fade
+const heroInner = document.querySelector('.hero-inner');
+if (heroInner && !prefersReduced) {
+    let heroTicking = false;
+    const onHeroScroll = () => {
+        if (heroTicking) return;
+        heroTicking = true;
+        requestAnimationFrame(() => {
+            const y = window.scrollY;
+            const fade = Math.min(y / 520, 1);
+            heroInner.style.transform = `translate3d(0, ${-y * 0.12}px, 0)`;
+            heroInner.style.opacity = String(1 - fade * 0.9);
+            heroTicking = false;
+        });
+    };
+    window.addEventListener('scroll', onHeroScroll, { passive: true });
+    onHeroScroll();
+}
     
